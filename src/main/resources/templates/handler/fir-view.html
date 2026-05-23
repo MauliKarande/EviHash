@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIR Details - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('FIR Details')}"></div>
+            
+            <div class="content">
+                <div th:if="${success}" class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span th:text="${success}"></span>
+                </div>
+                <div th:if="${error}" class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <!-- FIR Info Card -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-file-alt"></i> 
+                            <span th:text="${fir.firNumber}">FIR Number</span>
+                        </h2>
+                        <div class="flex gap-2">
+                            <span class="badge" th:classappend="${fir.caseStatus.name() == 'Open'} ? 'badge-success' : (${fir.caseStatus.name() == 'Closed'} ? 'badge-danger' : 'badge-warning')"
+                                  th:text="${#strings.replace(fir.caseStatus.name(), '_', ' ')}">Status</span>
+                            <a th:href="@{/handler/firs/{id}/edit(id=${fir.id})}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a href="/handler/firs" class="btn btn-sm btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="details-list">
+                            <div class="details-item">
+                                <div class="details-label">Case Title</div>
+                                <div class="details-value" th:text="${fir.caseTitle}">Case Title</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Crime Type</div>
+                                <div class="details-value" th:text="${fir.crimeType}">Theft</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Police Station</div>
+                                <div class="details-value" th:text="${fir.policeStation}">Station</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Crime Date & Time</div>
+                                <div class="details-value">
+                                    <span th:text="${#temporals.format(fir.crimeDate, 'dd-MM-yyyy')}">01-01-2024</span>
+                                    <span th:if="${fir.crimeTime}" th:text="' at ' + ${fir.crimeTime}"></span>
+                                </div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Registration Date</div>
+                                <div class="details-value" th:text="${#temporals.format(fir.registrationDate, 'dd-MM-yyyy')}">01-01-2024</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Crime Location</div>
+                                <div class="details-value" th:text="${fir.crimeLocation}">Address</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Crime Description</div>
+                                <div class="details-value" th:text="${fir.crimeDescription}">Description</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Update Status -->
+                        <div class="mt-4" style="padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                            <form th:action="@{/handler/firs/{id}/status(id=${fir.id})}" method="post" class="flex gap-3 items-center">
+                                <label class="form-label mb-0">Update Status:</label>
+                                <select name="status" class="form-control" style="width: auto;">
+                                    <option value="Open" th:selected="${fir.caseStatus.name() == 'Open'}">Open</option>
+                                    <option value="Under_Investigation" th:selected="${fir.caseStatus.name() == 'Under_Investigation'}">Under Investigation</option>
+                                    <option value="Closed" th:selected="${fir.caseStatus.name() == 'Closed'}">Closed</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-check"></i> Update
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Suspects -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-user-secret"></i> Suspects</h2>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${suspects.empty}" class="text-muted">No suspects added yet.</div>
+                        <div th:unless="${suspects.empty}" class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Gender</th>
+                                        <th>Age</th>
+                                        <th>Mobile</th>
+                                        <th>Address</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="sus : ${suspects}">
+                                        <td th:text="${sus.fullName}">Name</td>
+                                        <td th:text="${sus.gender}">Male</td>
+                                        <td th:text="${sus.age} ?: 'N/A'">25</td>
+                                        <td th:text="${sus.mobile} ?: 'N/A'">Mobile</td>
+                                        <td th:text="${sus.address} ?: 'N/A'">Address</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Victims -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-user"></i> Victims/Complainants</h2>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${victims.empty}" class="text-muted">No victims added yet.</div>
+                        <div th:unless="${victims.empty}" class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Gender</th>
+                                        <th>Age</th>
+                                        <th>Parentage</th>
+                                        <th>Mobile</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="vic : ${victims}">
+                                        <td th:text="${vic.fullName}">Name</td>
+                                        <td th:text="${vic.gender}">Male</td>
+                                        <td th:text="${vic.age} ?: 'N/A'">25</td>
+                                        <td th:text="${vic.parentage} ?: 'N/A'">Father</td>
+                                        <td th:text="${vic.mobile} ?: 'N/A'">Mobile</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Evidence -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-folder-open"></i> Evidence</h2>
+                        <a th:href="@{/handler/firs/{id}/evidence/upload(id=${fir.id})}" class="btn btn-primary">
+                            <i class="fas fa-upload"></i> Upload Evidence
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${evidences.empty}" class="empty-state">
+                            <i class="fas fa-folder-open"></i>
+                            <h3>No Evidence Uploaded</h3>
+                            <p>Upload digital evidence for this FIR.</p>
+                        </div>
+                        <div th:unless="${evidences.empty}" class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Type</th>
+                                        <th>SHA-256 Hash</th>
+                                        <th>Verifications</th>
+                                        <th>Uploaded</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="ev : ${evidences}">
+                                        <td th:text="${ev.fileName}">file.jpg</td>
+                                        <td>
+                                            <span class="badge badge-info" th:text="${ev.fileType}">image</span>
+                                        </td>
+                                        <td>
+                                            <code style="font-size: 0.75rem;" th:text="${#strings.abbreviate(ev.sha256Hash, 25)}">hash...</code>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-primary" th:text="${ev.verificationCount}">0</span>
+                                        </td>
+                                        <td th:text="${#temporals.format(ev.uploadedAt, 'dd-MM-yyyy HH:mm')}">01-01-2024</td>
+                                        <td>
+                                            <div class="flex gap-2">
+                                                <a th:href="@{/handler/evidence/{id}(id=${ev.id})}" class="btn btn-sm btn-secondary">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a th:href="@{/handler/evidence/{id}/verify(id=${ev.id})}" class="btn btn-sm btn-success">
+                                                    <i class="fas fa-check-double"></i> Verify
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

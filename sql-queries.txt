@@ -1,0 +1,66 @@
+databse password is - Mauli@2026
+
+
+-- 1. Show the database
+SHOW DATABASES;
+
+-- 2. Select your database
+USE evihash_db;
+
+-- 3. Show all tables
+SHOW TABLES;
+
+-- 4. Show structure of each table
+DESC admin;
+DESC case_handler;
+DESC fir;
+DESC suspect;
+DESC victim;
+DESC evidence;
+DESC verification_log;
+DESC faq;
+
+-- 5. Show detailed column info (data types, constraints, defaults)
+SHOW FULL COLUMNS FROM admin;
+SHOW FULL COLUMNS FROM case_handler;
+SHOW FULL COLUMNS FROM fir;
+SHOW FULL COLUMNS FROM suspect;
+SHOW FULL COLUMNS FROM victim;
+SHOW FULL COLUMNS FROM evidence;
+SHOW FULL COLUMNS FROM verification_log;
+SHOW FULL COLUMNS FROM faq;
+
+-- 6. Show CREATE TABLE statements (shows all constraints + foreign keys)
+SHOW CREATE TABLE admin;
+SHOW CREATE TABLE case_handler;
+SHOW CREATE TABLE fir;
+SHOW CREATE TABLE suspect;
+SHOW CREATE TABLE victim;
+SHOW CREATE TABLE evidence;
+SHOW CREATE TABLE verification_log;
+SHOW CREATE TABLE faq;
+
+-- 7. Show all foreign key relationships in one query
+SELECT 
+    TABLE_NAME        AS 'Table',
+    COLUMN_NAME       AS 'Column',
+    CONSTRAINT_NAME   AS 'Constraint',
+    REFERENCED_TABLE_NAME  AS 'References Table',
+    REFERENCED_COLUMN_NAME AS 'References Column'
+FROM 
+    INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+WHERE 
+    TABLE_SCHEMA = 'evihash_db'
+    AND REFERENCED_TABLE_NAME IS NOT NULL
+ORDER BY TABLE_NAME;
+
+-- 8. Count of columns per table (summary view)
+SELECT 
+    TABLE_NAME   AS 'Table Name',
+    COUNT(*)     AS 'Total Columns'
+FROM 
+    INFORMATION_SCHEMA.COLUMNS
+WHERE 
+    TABLE_SCHEMA = 'evihash_db'
+GROUP BY TABLE_NAME
+ORDER BY TABLE_NAME;

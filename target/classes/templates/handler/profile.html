@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('My Profile')}"></div>
+            
+            <div class="content">
+                <div th:if="${success}" class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span th:text="${success}"></span>
+                </div>
+                <div th:if="${error}" class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-user"></i> Profile Information</h2>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/handler/profile/update}" method="post" th:object="${handler}">
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" th:value="${handler.username}" disabled>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" name="fullName" class="form-control" th:value="${handler.fullName}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" name="email" class="form-control" th:value="${handler.email}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Gender *</label>
+                                    <select name="gender" class="form-control" required>
+                                        <option value="Male" th:selected="${handler.gender.name() == 'Male'}">Male</option>
+                                        <option value="Female" th:selected="${handler.gender.name() == 'Female'}">Female</option>
+                                        <option value="Other" th:selected="${handler.gender.name() == 'Other'}">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Date of Birth *</label>
+                                    <input type="date" name="dateOfBirth" class="form-control" th:value="${handler.dateOfBirth}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Designation</label>
+                                    <input type="text" name="designation" class="form-control" th:value="${handler.designation}">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Badge Number</label>
+                                    <input type="text" name="badgeNumber" class="form-control" th:value="${handler.badgeNumber}">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Account Created</label>
+                                    <input type="text" class="form-control" th:value="${#temporals.format(handler.createdAt, 'dd-MM-yyyy HH:mm')}" disabled>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Address *</label>
+                                <textarea name="address" class="form-control" rows="3" required th:text="${handler.address}"></textarea>
+                            </div>
+                            
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Update Profile
+                                </button>
+                                <a href="/handler/change-password" class="btn btn-secondary">
+                                    <i class="fas fa-key"></i> Change Password
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

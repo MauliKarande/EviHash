@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Management - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: admin-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('FAQ Management')}"></div>
+            
+            <div class="content">
+                <div th:if="${success}" class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span th:text="${success}"></span>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-question-circle"></i> All FAQs</h2>
+                        <a href="/admin/faqs/create" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add FAQ
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${faqs.empty}" class="empty-state">
+                            <i class="fas fa-question-circle"></i>
+                            <h3>No FAQs Found</h3>
+                            <p>Add FAQs to help users with common questions.</p>
+                        </div>
+                        
+                        <div th:unless="${faqs.empty}" class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Question</th>
+                                        <th>Answer</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="faq : ${faqs}">
+                                        <td th:text="${faq.id}">1</td>
+                                        <td th:text="${#strings.abbreviate(faq.question, 50)}">Question?</td>
+                                        <td th:text="${#strings.abbreviate(faq.answer, 60)}">Answer...</td>
+                                        <td th:text="${#temporals.format(faq.createdAt, 'dd-MM-yyyy')}">01-01-2024</td>
+                                        <td>
+                                            <div class="flex gap-2">
+                                                <a th:href="@{/admin/faqs/{id}/edit(id=${faq.id})}" class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <form th:action="@{/admin/faqs/{id}/delete(id=${faq.id})}" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-sm btn-danger" data-confirm="Delete this FAQ?">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create FIR - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('Create New FIR')}"></div>
+            
+            <div class="content">
+                <div th:if="${error}" class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <form th:action="@{/handler/firs/create}" method="post">
+                    <!-- FIR Details -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-file-alt"></i> FIR Details</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">FIR Number</label>
+                                    <input type="text" name="firNumber" class="form-control" placeholder="Auto-generated if empty">
+                                    <small class="text-muted">Leave empty to auto-generate</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Case Title *</label>
+                                    <input type="text" name="caseTitle" class="form-control" required placeholder="e.g., Theft at ABC Store">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Crime Type *</label>
+                                    <select name="crimeType" class="form-control" required>
+                                        <option value="">Select Crime Type</option>
+                                        <option value="Theft">Theft</option>
+                                        <option value="Robbery">Robbery</option>
+                                        <option value="Burglary">Burglary</option>
+                                        <option value="Assault">Assault</option>
+                                        <option value="Fraud">Fraud</option>
+                                        <option value="Cybercrime">Cybercrime</option>
+                                        <option value="Murder">Murder</option>
+                                        <option value="Kidnapping">Kidnapping</option>
+                                        <option value="Drug Offense">Drug Offense</option>
+                                        <option value="Domestic Violence">Domestic Violence</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Police Station *</label>
+                                    <input type="text" name="policeStation" class="form-control" required placeholder="e.g., Koregaon Park Police Station">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Crime Date *</label>
+                                    <input type="date" name="crimeDate" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Crime Time (Approximate)</label>
+                                    <input type="time" name="crimeTime" class="form-control">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Registration Date *</label>
+                                    <input type="date" name="registrationDate" class="form-control" required th:value="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Case Status</label>
+                                    <select name="caseStatus" class="form-control">
+                                        <option value="Open" selected>Open</option>
+                                        <option value="Under_Investigation">Under Investigation</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Crime Location *</label>
+                                <textarea name="crimeLocation" class="form-control" rows="2" required placeholder="Enter the complete address where the crime occurred"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Crime Description *</label>
+                                <textarea name="crimeDescription" class="form-control" rows="4" required placeholder="Describe the incident in detail..."></textarea>
+                            </div>
+                            
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Diary Number</label>
+                                    <input type="text" name="diaryNumber" class="form-control" placeholder="Optional">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">DD/PC/Cash Receipt No.</label>
+                                    <input type="text" name="ddPcReceiptNo" class="form-control" placeholder="Optional">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Suspect Details -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-user-secret"></i> Suspect Details (Optional)</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Suspect Name</label>
+                                    <input type="text" name="fullName" class="form-control" placeholder="Name of accused/suspected person">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Gender</label>
+                                    <select name="gender" class="form-control">
+                                        <option value="">Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" name="age" class="form-control" min="0" max="150" placeholder="Approximate age">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Mobile</label>
+                                    <input type="tel" name="mobile" class="form-control" pattern="[0-9]{10,15}" placeholder="Mobile number">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <textarea name="address" class="form-control" rows="2" placeholder="Suspect's address if known"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Victim Details -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-user"></i> Victim/Complainant Details</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Victim Name</label>
+                                    <input type="text" name="fullName" class="form-control" placeholder="Name of victim/complainant">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Gender</label>
+                                    <select name="gender" class="form-control">
+                                        <option value="">Select</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" name="age" class="form-control" min="0" max="150" placeholder="Age">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Mobile</label>
+                                    <input type="tel" name="mobile" class="form-control" pattern="[0-9]{10,15}" placeholder="Contact number">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Parentage</label>
+                                    <input type="text" name="parentage" class="form-control" placeholder="Father's/Guardian's name">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Relation with Accused</label>
+                                    <input type="text" name="relationWithAccused" class="form-control" placeholder="e.g., Neighbor, Employee, Stranger">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <textarea name="address" class="form-control" rows="2" placeholder="Victim's address"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-3">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save"></i> Create FIR
+                        </button>
+                        <a href="/handler/firs" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

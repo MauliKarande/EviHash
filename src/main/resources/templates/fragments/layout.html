@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- Admin Sidebar -->
+<aside th:fragment="admin-sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <i class="fas fa-shield-halved"></i> Evi<span>Hash</span>
+        </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <div class="nav-section">Main Menu</div>
+        <a href="/admin/dashboard" class="nav-item">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
+        <a href="/admin/profile" class="nav-item">
+            <i class="fas fa-user"></i> My Profile
+        </a>
+        
+        <div class="nav-divider"></div>
+        <div class="nav-section">Management</div>
+        <a href="/admin/handlers" class="nav-item">
+            <i class="fas fa-users"></i> Case Handlers
+        </a>
+        <a href="/admin/faqs" class="nav-item">
+            <i class="fas fa-question-circle"></i> FAQ Management
+        </a>
+        
+        <div class="nav-divider"></div>
+        <div class="nav-section">View Data</div>
+        <a href="/admin/firs" class="nav-item">
+            <i class="fas fa-file-alt"></i> All FIRs
+        </a>
+        <a href="/admin/evidence" class="nav-item">
+            <i class="fas fa-folder-open"></i> All Evidence
+        </a>
+        <a href="/admin/verifications" class="nav-item">
+            <i class="fas fa-check-double"></i> Verifications
+        </a>
+        
+        <div class="nav-divider"></div>
+        <div class="nav-section">Account</div>
+        <a href="/admin/change-password" class="nav-item">
+            <i class="fas fa-key"></i> Change Password
+        </a>
+        <form th:action="@{/logout}" method="post" style="margin: 0;">
+            <button type="submit" class="nav-item" style="width: 100%; border: none; background: none; cursor: pointer; text-align: left;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </form>
+    </nav>
+</aside>
+
+<!-- Handler Sidebar -->
+<aside th:fragment="handler-sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <i class="fas fa-shield-halved"></i> Evi<span>Hash</span>
+        </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <div class="nav-section">Main Menu</div>
+        <a href="/handler/dashboard" class="nav-item">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
+        <a href="/handler/profile" class="nav-item">
+            <i class="fas fa-user"></i> My Profile
+        </a>
+        
+        <div class="nav-divider"></div>
+        <div class="nav-section">FIR Management</div>
+        <a href="/handler/firs" class="nav-item">
+            <i class="fas fa-file-alt"></i> My FIRs
+        </a>
+        <a href="/handler/firs/create" class="nav-item">
+            <i class="fas fa-plus-circle"></i> Create New FIR
+        </a>
+        
+        <div class="nav-divider"></div>
+        <div class="nav-section">Evidence</div>
+        <a href="/handler/evidence" class="nav-item">
+            <i class="fas fa-folder-open"></i> My Evidence
+        </a>
+        <a href="/handler/verifications" class="nav-item">
+            <i class="fas fa-check-double"></i> Verifications
+        </a>
+        
+        <div class="nav-divider"></div>
+        <div class="nav-section">Help</div>
+        <a href="/handler/chatbot" class="nav-item">
+            <i class="fas fa-robot"></i> AI Chatbot
+        </a>
+        
+        <div class="nav-divider"></div>
+        <div class="nav-section">Account</div>
+        <a href="/handler/change-password" class="nav-item">
+            <i class="fas fa-key"></i> Change Password
+        </a>
+        <form th:action="@{/logout}" method="post" style="margin: 0;">
+            <button type="submit" class="nav-item" style="width: 100%; border: none; background: none; cursor: pointer; text-align: left;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </form>
+    </nav>
+</aside>
+
+<!-- Header Fragment -->
+<header th:fragment="header(title)" class="header">
+    <h1 class="header-title" th:text="${title}">Dashboard</h1>
+    <div class="header-actions">
+        <div class="user-menu">
+            <div class="user-avatar" th:text="${#strings.substring(user.fullName, 0, 1)}">A</div>
+            <div class="user-info">
+                <div class="name" th:text="${user.fullName}">Admin</div>
+                <div class="role" th:text="${user.role}">ADMIN</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Scripts Fragment -->
+<div th:fragment="scripts">
+    <script th:src="@{/js/app.js}"></script>
+</div>
+
+</html>

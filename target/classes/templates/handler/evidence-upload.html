@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Evidence - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('Upload Evidence')}"></div>
+            
+            <div class="content">
+                <div th:if="${error}" class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-upload"></i> Upload Evidence for FIR: 
+                            <span th:text="${fir.firNumber}">FIR Number</span>
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info mb-4">
+                            <i class="fas fa-info-circle"></i>
+                            <span>
+                                <strong>Important:</strong> Once uploaded, evidence files cannot be modified or deleted. 
+                                A SHA-256 hash will be automatically generated to ensure file integrity.
+                            </span>
+                        </div>
+                        
+                        <form th:action="@{/handler/firs/{id}/evidence/upload(id=${fir.id})}" method="post" enctype="multipart/form-data">
+                            <div class="form-group">
+                                <label class="file-upload">
+                                    <input type="file" name="file" id="fileInput" required style="display: none;">
+                                    <div class="file-upload-icon">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </div>
+                                    <div class="file-upload-text">
+                                        <strong>Click to upload</strong> or drag and drop<br>
+                                        <span class="text-muted">Images, Videos, Audio, Documents (Max 100MB)</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div id="fileInfo" style="display: none; padding: 1rem; background: #f0fdf4; border-radius: 8px; margin-bottom: 1rem;">
+                                <p><strong>Selected File:</strong></p>
+                                <p><i class="fas fa-file"></i> <span id="fileName">filename.jpg</span></p>
+                                <p class="text-muted"><span id="fileSize">0 KB</span></p>
+                            </div>
+                            
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-upload"></i> Upload & Generate Hash
+                                </button>
+                                <a th:href="@{/handler/firs/{id}(id=${fir.id})}" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-times"></i> Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-shield-alt"></i> About SHA-256 Hashing</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>SHA-256 (Secure Hash Algorithm 256-bit) generates a unique 64-character fingerprint for every file. Key features:</p>
+                        <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+                            <li><strong>Unique:</strong> Each file produces a completely unique hash</li>
+                            <li><strong>Deterministic:</strong> Same file always produces same hash</li>
+                            <li><strong>Tamper-proof:</strong> Even a 1-bit change creates a completely different hash</li>
+                            <li><strong>One-way:</strong> Cannot reconstruct the original file from the hash</li>
+                        </ul>
+                        <p class="text-muted">This ensures digital evidence integrity throughout the investigation process.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

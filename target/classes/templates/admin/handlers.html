@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Handlers - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: admin-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('Case Handlers Management')}"></div>
+            
+            <div class="content">
+                <!-- Alerts -->
+                <div th:if="${success}" class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span th:text="${success}"></span>
+                </div>
+                <div th:if="${error}" class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-users"></i> All Case Handlers</h2>
+                        <a href="/admin/handlers/create" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Add Handler
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${handlers.empty}" class="empty-state">
+                            <i class="fas fa-users"></i>
+                            <h3>No Case Handlers Found</h3>
+                            <p>Create your first case handler to get started.</p>
+                            <a href="/admin/handlers/create" class="btn btn-primary mt-3">
+                                <i class="fas fa-user-plus"></i> Add Handler
+                            </a>
+                        </div>
+                        
+                        <div th:unless="${handlers.empty}" class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>Designation</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="handler : ${handlers}">
+                                        <td th:text="${handler.id}">1</td>
+                                        <td th:text="${handler.username}">john_doe</td>
+                                        <td th:text="${handler.fullName}">John Doe</td>
+                                        <td th:text="${handler.email}">john@example.com</td>
+                                        <td th:text="${handler.designation} ?: 'N/A'">Inspector</td>
+                                        <td th:text="${#temporals.format(handler.createdAt, 'dd-MM-yyyy')}">01-01-2024</td>
+                                        <td>
+                                            <div class="flex gap-2">
+                                                <a th:href="@{/admin/handlers/{id}(id=${handler.id})}" class="btn btn-sm btn-secondary">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a th:href="@{/admin/handlers/{id}/edit(id=${handler.id})}" class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <form th:action="@{/admin/handlers/{id}/delete(id=${handler.id})}" method="post" style="display:inline;">
+                                                    <button type="submit" class="btn btn-sm btn-danger" data-confirm="Are you sure you want to delete this handler?">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

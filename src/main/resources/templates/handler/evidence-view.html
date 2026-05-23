@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence Details - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('Evidence Details')}"></div>
+            
+            <div class="content">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-file"></i> Evidence Information</h2>
+                        <div class="flex gap-2">
+                            <a th:href="@{/handler/evidence/{id}/verify(id=${evidence.id})}" class="btn btn-success">
+                                <i class="fas fa-check-double"></i> Verify Evidence
+                            </a>
+                            <a href="/handler/evidence" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="details-list">
+                            <div class="details-item">
+                                <div class="details-label">Evidence ID</div>
+                                <div class="details-value" th:text="${evidence.id}">1</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">File Name</div>
+                                <div class="details-value" th:text="${evidence.fileName}">file.jpg</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">File Type</div>
+                                <div class="details-value">
+                                    <span class="badge badge-info" th:text="${evidence.fileType}">image</span>
+                                </div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">File Size</div>
+                                <div class="details-value" th:text="${#numbers.formatDecimal(evidence.fileSize / 1024.0, 1, 2) + ' KB'}">0 KB</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">FIR Number</div>
+                                <div class="details-value">
+                                    <a th:href="@{/handler/firs/{id}(id=${evidence.fir.id})}" th:text="${evidence.fir.firNumber}">FIR/001/2024</a>
+                                </div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Uploaded At</div>
+                                <div class="details-value" th:text="${#temporals.format(evidence.uploadedAt, 'dd-MM-yyyy HH:mm:ss')}">01-01-2024</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Verification Count</div>
+                                <div class="details-value">
+                                    <span class="badge badge-primary" th:text="${evidence.verificationCount}">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4 class="mb-2">SHA-256 Hash (Original)</h4>
+                            <div class="hash-display" th:text="${evidence.sha256Hash}">
+                                abcdef1234567890...
+                            </div>
+                            <button class="btn btn-sm btn-secondary mt-2" onclick="copyToClipboard(document.querySelector('.hash-display').textContent)">
+                                <i class="fas fa-copy"></i> Copy Hash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Verification History -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-history"></i> Verification History</h2>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${logs.empty}" class="text-muted">No verifications performed yet.</div>
+                        <div th:unless="${logs.empty}" class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Regenerated Hash</th>
+                                        <th>Match %</th>
+                                        <th>Status</th>
+                                        <th>Verified By</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="log : ${logs}">
+                                        <td th:text="${log.id}">1</td>
+                                        <td>
+                                            <code style="font-size: 0.7rem;" th:text="${#strings.abbreviate(log.regeneratedHash, 20)}">hash...</code>
+                                        </td>
+                                        <td th:text="${log.matchPercentage + '%'}">100%</td>
+                                        <td>
+                                            <span class="badge" th:classappend="${log.status.name() == 'Authentic'} ? 'badge-success' : 'badge-danger'"
+                                                  th:text="${log.status}">Authentic</span>
+                                        </td>
+                                        <td th:text="${log.verifiedBy.fullName}">Handler</td>
+                                        <td th:text="${#temporals.format(log.verifiedAt, 'dd-MM-yyyy HH:mm')}">01-01-2024</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

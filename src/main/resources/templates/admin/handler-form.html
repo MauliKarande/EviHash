@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Edit Handler - EviHash' : 'Create Handler - EviHash'">Handler - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: admin-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header(${isEdit} ? 'Edit Case Handler' : 'Create Case Handler')}"></div>
+            
+            <div class="content">
+                <!-- Alerts -->
+                <div th:if="${error}" class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-user-plus"></i>
+                                <span th:text="${isEdit} ? 'Edit Handler Details' : 'New Handler Details'"></span>
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="${isEdit} ? @{/admin/handlers/{id}/edit(id=${handler.id})} : @{/admin/handlers/create}" 
+                                  method="post" th:object="${handler}">
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Username *</label>
+                                    <input type="text" name="username" class="form-control" th:value="${handler.username}" 
+                                           required minlength="4" th:readonly="${isEdit}">
+                                    <small th:if="${isEdit}" class="text-muted">Username cannot be changed</small>
+                                </div>
+                                
+                                <div class="form-group" th:unless="${isEdit}">
+                                    <label class="form-label">Password *</label>
+                                    <input type="password" name="password" id="password" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" name="fullName" class="form-control" th:value="${handler.fullName}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" name="email" class="form-control" th:value="${handler.email}" required>
+                                </div>
+                                
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Gender *</label>
+                                        <select name="gender" class="form-control" required>
+                                            <option value="">Select Gender</option>
+                                            <option value="Male" th:selected="${handler.gender?.name() == 'Male'}">Male</option>
+                                            <option value="Female" th:selected="${handler.gender?.name() == 'Female'}">Female</option>
+                                            <option value="Other" th:selected="${handler.gender?.name() == 'Other'}">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Date of Birth *</label>
+                                        <input type="date" name="dateOfBirth" class="form-control" th:value="${handler.dateOfBirth}" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Designation</label>
+                                        <input type="text" name="designation" class="form-control" th:value="${handler.designation}"
+                                               placeholder="e.g., Sub Inspector, Constable">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Badge Number</label>
+                                        <input type="text" name="badgeNumber" class="form-control" th:value="${handler.badgeNumber}">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Address *</label>
+                                    <textarea name="address" class="form-control" rows="3" required th:text="${handler.address}"></textarea>
+                                </div>
+                                
+                                <div class="flex gap-3">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i>
+                                        <span th:text="${isEdit} ? 'Update Handler' : 'Create Handler'"></span>
+                                    </button>
+                                    <a href="/admin/handlers" class="btn btn-secondary">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="card" th:unless="${isEdit}">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-shield-alt"></i> Password Requirements</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="password-requirements">
+                                <div class="requirement" id="req-length">
+                                    <i class="fas fa-circle"></i>
+                                    <span>At least 8 characters</span>
+                                </div>
+                                <div class="requirement" id="req-uppercase">
+                                    <i class="fas fa-circle"></i>
+                                    <span>One uppercase letter (A-Z)</span>
+                                </div>
+                                <div class="requirement" id="req-lowercase">
+                                    <i class="fas fa-circle"></i>
+                                    <span>One lowercase letter (a-z)</span>
+                                </div>
+                                <div class="requirement" id="req-digit">
+                                    <i class="fas fa-circle"></i>
+                                    <span>One digit (0-9)</span>
+                                </div>
+                                <div class="requirement" id="req-special">
+                                    <i class="fas fa-circle"></i>
+                                    <span>One special character (!@#$%^&*)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Evidence - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('Verify Evidence')}"></div>
+            
+            <div class="content">
+                <div th:if="${error}" class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-check-double"></i> Verify Evidence</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-info mb-4">
+                                <i class="fas fa-info-circle"></i>
+                                Upload the same file to verify its integrity. The system will compare the SHA-256 hash.
+                            </div>
+                            
+                            <form th:action="@{/handler/evidence/{id}/verify(id=${evidence.id})}" method="post" enctype="multipart/form-data">
+                                <div class="form-group">
+                                    <label class="file-upload">
+                                        <input type="file" name="file" id="fileInput" required style="display: none;">
+                                        <div class="file-upload-icon">
+                                            <i class="fas fa-file-upload"></i>
+                                        </div>
+                                        <div class="file-upload-text">
+                                            <strong>Upload file to verify</strong><br>
+                                            <span class="text-muted">Select the evidence file</span>
+                                        </div>
+                                    </label>
+                                </div>
+                                
+                                <div id="fileInfo" style="display: none; padding: 1rem; background: #f0fdf4; border-radius: 8px; margin-bottom: 1rem;">
+                                    <p><strong>Selected File:</strong></p>
+                                    <p><i class="fas fa-file"></i> <span id="fileName">filename.jpg</span></p>
+                                </div>
+                                
+                                <div class="flex gap-3">
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="fas fa-check-double"></i> Verify Integrity
+                                    </button>
+                                    <a th:href="@{/handler/evidence/{id}(id=${evidence.id})}" class="btn btn-secondary btn-lg">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-file"></i> Original Evidence Info</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="details-list">
+                                <div class="details-item">
+                                    <div class="details-label">File Name</div>
+                                    <div class="details-value" th:text="${evidence.fileName}">file.jpg</div>
+                                </div>
+                                <div class="details-item">
+                                    <div class="details-label">File Type</div>
+                                    <div class="details-value">
+                                        <span class="badge badge-info" th:text="${evidence.fileType}">image</span>
+                                    </div>
+                                </div>
+                                <div class="details-item">
+                                    <div class="details-label">FIR Number</div>
+                                    <div class="details-value" th:text="${evidence.fir.firNumber}">FIR/001/2024</div>
+                                </div>
+                                <div class="details-item">
+                                    <div class="details-label">Uploaded At</div>
+                                    <div class="details-value" th:text="${#temporals.format(evidence.uploadedAt, 'dd-MM-yyyy HH:mm')}">Date</div>
+                                </div>
+                                <div class="details-item">
+                                    <div class="details-label">Previous Verifications</div>
+                                    <div class="details-value">
+                                        <span class="badge badge-primary" th:text="${evidence.verificationCount}">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h4 class="mb-2 text-sm">Original SHA-256 Hash</h4>
+                                <div class="hash-display" style="font-size: 0.75rem;" th:text="${evidence.sha256Hash}">
+                                    hash...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

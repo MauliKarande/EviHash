@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handler Details - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: admin-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('Handler Details')}"></div>
+            
+            <div class="content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-user"></i> Case Handler Information</h2>
+                        <div class="flex gap-2">
+                            <a th:href="@{/admin/handlers/{id}/edit(id=${handler.id})}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a href="/admin/handlers" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="details-list">
+                            <div class="details-item">
+                                <div class="details-label">ID</div>
+                                <div class="details-value" th:text="${handler.id}">1</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Username</div>
+                                <div class="details-value" th:text="${handler.username}">john_doe</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Full Name</div>
+                                <div class="details-value" th:text="${handler.fullName}">John Doe</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Email</div>
+                                <div class="details-value" th:text="${handler.email}">john@example.com</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Gender</div>
+                                <div class="details-value" th:text="${handler.gender}">Male</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Date of Birth</div>
+                                <div class="details-value" th:text="${#temporals.format(handler.dateOfBirth, 'dd-MM-yyyy')}">01-01-1990</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Designation</div>
+                                <div class="details-value" th:text="${handler.designation} ?: 'N/A'">Inspector</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Badge Number</div>
+                                <div class="details-value" th:text="${handler.badgeNumber} ?: 'N/A'">12345</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Address</div>
+                                <div class="details-value" th:text="${handler.address}">123 Main St</div>
+                            </div>
+                            <div class="details-item">
+                                <div class="details-label">Account Created</div>
+                                <div class="details-value" th:text="${#temporals.format(handler.createdAt, 'dd-MM-yyyy HH:mm')}">01-01-2024 10:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

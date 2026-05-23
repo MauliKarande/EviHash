@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('AI Chatbot Assistant')}"></div>
+            
+            <div class="content">
+                <div class="grid grid-2">
+                    <!-- Chatbot -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-robot"></i> Ask Me Anything</h2>
+                        </div>
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="chat-message bot">
+                                    <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+                                    <div class="chat-bubble">
+                                        Hello! I'm EviHash Assistant. I can help you with questions about digital evidence, SHA-256 hashing, verification, and using the system. How can I help you today?
+                                    </div>
+                                </div>
+                            </div>
+                            <form class="chat-input" id="chatForm">
+                                <input type="text" id="chatInput" class="form-control" placeholder="Type your question here..." autocomplete="off">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick FAQ -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fas fa-question-circle"></i> Quick Questions</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Click on any question to ask:</p>
+                            
+                            <div th:each="faq : ${faqs}" class="mb-2">
+                                <button class="btn btn-outline btn-block text-left faq-btn" th:data-question="${faq.question}" style="justify-content: flex-start;">
+                                    <i class="fas fa-chevron-right"></i>
+                                    <span th:text="${#strings.abbreviate(faq.question, 50)}">Question?</span>
+                                </button>
+                            </div>
+                            
+                            <div th:if="${faqs.empty}" class="text-muted">
+                                No FAQs available yet.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Help Topics -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-book"></i> Help Topics</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="grid grid-4">
+                            <div style="padding: 1.5rem; background: #f0f9ff; border-radius: 8px; text-align: center;">
+                                <i class="fas fa-fingerprint" style="font-size: 2rem; color: #0284c7; margin-bottom: 0.5rem;"></i>
+                                <h4 style="font-size: 0.9375rem; margin-bottom: 0.25rem;">SHA-256 Hashing</h4>
+                                <p class="text-muted text-sm">Learn about cryptographic hashing</p>
+                            </div>
+                            
+                            <div style="padding: 1.5rem; background: #f0fdf4; border-radius: 8px; text-align: center;">
+                                <i class="fas fa-check-double" style="font-size: 2rem; color: #16a34a; margin-bottom: 0.5rem;"></i>
+                                <h4 style="font-size: 0.9375rem; margin-bottom: 0.25rem;">Verification</h4>
+                                <p class="text-muted text-sm">How to verify evidence integrity</p>
+                            </div>
+                            
+                            <div style="padding: 1.5rem; background: #fef3c7; border-radius: 8px; text-align: center;">
+                                <i class="fas fa-file-alt" style="font-size: 2rem; color: #d97706; margin-bottom: 0.5rem;"></i>
+                                <h4 style="font-size: 0.9375rem; margin-bottom: 0.25rem;">FIR Management</h4>
+                                <p class="text-muted text-sm">Creating and managing FIRs</p>
+                            </div>
+                            
+                            <div style="padding: 1.5rem; background: #fce7f3; border-radius: 8px; text-align: center;">
+                                <i class="fas fa-upload" style="font-size: 2rem; color: #db2777; margin-bottom: 0.5rem;"></i>
+                                <h4 style="font-size: 0.9375rem; margin-bottom: 0.25rem;">Evidence Upload</h4>
+                                <p class="text-muted text-sm">Uploading digital evidence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit FIR - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('Edit FIR')}"></div>
+            
+            <div class="content">
+                <div th:if="${error}" class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <form th:action="@{/handler/firs/{id}/edit(id=${fir.id})}" method="post" th:object="${fir}">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-edit"></i> Edit FIR: <span th:text="${fir.firNumber}">FIR Number</span>
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">FIR Number</label>
+                                    <input type="text" name="firNumber" class="form-control" th:value="${fir.firNumber}" readonly>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Case Title *</label>
+                                    <input type="text" name="caseTitle" class="form-control" th:value="${fir.caseTitle}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Crime Type *</label>
+                                    <select name="crimeType" class="form-control" required>
+                                        <option value="Theft" th:selected="${fir.crimeType == 'Theft'}">Theft</option>
+                                        <option value="Robbery" th:selected="${fir.crimeType == 'Robbery'}">Robbery</option>
+                                        <option value="Burglary" th:selected="${fir.crimeType == 'Burglary'}">Burglary</option>
+                                        <option value="Assault" th:selected="${fir.crimeType == 'Assault'}">Assault</option>
+                                        <option value="Fraud" th:selected="${fir.crimeType == 'Fraud'}">Fraud</option>
+                                        <option value="Cybercrime" th:selected="${fir.crimeType == 'Cybercrime'}">Cybercrime</option>
+                                        <option value="Murder" th:selected="${fir.crimeType == 'Murder'}">Murder</option>
+                                        <option value="Kidnapping" th:selected="${fir.crimeType == 'Kidnapping'}">Kidnapping</option>
+                                        <option value="Drug Offense" th:selected="${fir.crimeType == 'Drug Offense'}">Drug Offense</option>
+                                        <option value="Domestic Violence" th:selected="${fir.crimeType == 'Domestic Violence'}">Domestic Violence</option>
+                                        <option value="Other" th:selected="${fir.crimeType == 'Other'}">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Police Station *</label>
+                                    <input type="text" name="policeStation" class="form-control" th:value="${fir.policeStation}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Crime Date *</label>
+                                    <input type="date" name="crimeDate" class="form-control" th:value="${fir.crimeDate}" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Crime Time</label>
+                                    <input type="time" name="crimeTime" class="form-control" th:value="${fir.crimeTime}">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Case Status *</label>
+                                    <select name="caseStatus" class="form-control" required>
+                                        <option value="Open" th:selected="${fir.caseStatus.name() == 'Open'}">Open</option>
+                                        <option value="Under_Investigation" th:selected="${fir.caseStatus.name() == 'Under_Investigation'}">Under Investigation</option>
+                                        <option value="Closed" th:selected="${fir.caseStatus.name() == 'Closed'}">Closed</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Diary Number</label>
+                                    <input type="text" name="diaryNumber" class="form-control" th:value="${fir.diaryNumber}">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Crime Location *</label>
+                                <textarea name="crimeLocation" class="form-control" rows="2" required th:text="${fir.crimeLocation}"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Crime Description *</label>
+                                <textarea name="crimeDescription" class="form-control" rows="4" required th:text="${fir.crimeDescription}"></textarea>
+                            </div>
+                            
+                            <div class="flex gap-3">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Update FIR
+                                </button>
+                                <a th:href="@{/handler/firs/{id}(id=${fir.id})}" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Logs - EviHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="layout">
+        <div th:replace="~{fragments/layout :: handler-sidebar}"></div>
+        
+        <main class="main-content">
+            <div th:replace="~{fragments/layout :: header('Verification Logs')}"></div>
+            
+            <div class="content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-check-double"></i> All Verification Logs</h2>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${logs.empty}" class="empty-state">
+                            <i class="fas fa-check-double"></i>
+                            <h3>No Verifications Yet</h3>
+                            <p>No evidence has been verified yet.</p>
+                        </div>
+                        
+                        <div th:unless="${logs.empty}" class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Evidence</th>
+                                        <th>FIR</th>
+                                        <th>Match %</th>
+                                        <th>Status</th>
+                                        <th>Verified By</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="log : ${logs}">
+                                        <td th:text="${log.id}">1</td>
+                                        <td th:text="${#strings.abbreviate(log.evidence.fileName, 20)}">file.jpg</td>
+                                        <td th:text="${log.evidence.fir.firNumber}">FIR/001/2024</td>
+                                        <td th:text="${log.matchPercentage + '%'}">100%</td>
+                                        <td>
+                                            <span class="badge" th:classappend="${log.status.name() == 'Authentic'} ? 'badge-success' : 'badge-danger'"
+                                                  th:text="${log.status}">Authentic</span>
+                                        </td>
+                                        <td th:text="${log.verifiedBy.fullName}">Handler</td>
+                                        <td th:text="${#temporals.format(log.verifiedAt, 'dd-MM-yyyy HH:mm')}">01-01-2024</td>
+                                        <td>
+                                            <a th:href="@{/handler/evidence/{id}(id=${log.evidence.id})}" class="btn btn-sm btn-secondary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
